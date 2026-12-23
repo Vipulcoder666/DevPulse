@@ -96,11 +96,15 @@ def create_app() -> FastAPI:
 
     @app.get("/health", tags=["Health"])
     def health_check():
+        from app.utils.helpers import utc_now
+
         db_ok = mongo_manager.ping() if settings.app_env != "test" else True
         return {
             "status": "healthy" if db_ok else "degraded",
             "database": "connected" if db_ok else "unavailable",
             "service": settings.app_name,
+            "version": app.version,
+            "timestamp": utc_now().isoformat(),
         }
 
     api_prefix = "/api/v1"

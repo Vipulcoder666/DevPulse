@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import LandingPage from '../pages/LandingPage';
 import LoginPage from '../pages/LoginPage';
@@ -22,12 +22,14 @@ describe('DevPulse Frontend', () => {
   it('renders LandingPage with primary CTA and features', async () => {
     render(
       <AuthProvider>
-        <MemoryRouter>
+        <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
           <LandingPage />
         </MemoryRouter>
       </AuthProvider>
     );
-    expect(screen.getByText(/Developer productivity and GitHub analytics/i)).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getByText(/Developer productivity and GitHub analytics/i)).toBeInTheDocument();
+    });
     expect(screen.getByText(/Contribution Analytics/i)).toBeInTheDocument();
     expect(screen.getByText(/Repository Explorer/i)).toBeInTheDocument();
   });
@@ -35,18 +37,23 @@ describe('DevPulse Frontend', () => {
   it('renders LoginPage with GitHub button and error state', async () => {
     render(
       <AuthProvider>
-        <MemoryRouter initialEntries={['/login?error=invalid_state']}>
+        <MemoryRouter
+          initialEntries={['/login?error=invalid_state']}
+          future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
+        >
           <LoginPage />
         </MemoryRouter>
       </AuthProvider>
     );
-    expect(screen.getByText(/Continue with GitHub/i)).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getByText(/Continue with GitHub/i)).toBeInTheDocument();
+    });
     expect(screen.getByText(/invalid OAuth state/i)).toBeInTheDocument();
   });
 
   it('renders NotFoundPage', () => {
     render(
-      <MemoryRouter>
+      <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <NotFoundPage />
       </MemoryRouter>
     );

@@ -7,6 +7,8 @@ def test_health_endpoint(client):
     body = resp.json()
     assert body["status"] == "healthy"
     assert body["service"] == "DevPulse"
+    assert body["version"] == "1.0.0"
+    assert "timestamp" in body
 
 
 def test_auth_config(client):
